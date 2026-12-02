@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="Module 1 TL;DR Revision">
+<meta property="og:description" content="Module 1 on one page, then a timed Paper 1 (15 MCQs) and Paper 2 (9 questions, 51 marks) with hints and mark schemes.">
+<meta property="og:site_name" content="Pure Math Unit 2 · CFBC">
+<meta name="theme-color" content="#2557D6">
+<meta name="lesson:duration" content="120 min">
+<meta name="lesson:difficulty" content="Revision">
+<meta name="lesson:objectives" content="5">
+<meta name="lesson:questions" content="24">
+<meta name="lesson:sections" content="3">
+<meta name="lesson:topics" content="Complex numbers,Differentiation,Partial fractions,Integration,Trapezium rule">
+<meta name="lesson:activities" content="TL;DR summary,Paper 1 MCQ,Paper 2 structured">
+<meta name="lesson:updated" content="2026-12-02">
+<title>Module 1 TL;DR Revision · Pure Math Unit 2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --blue:#2557D6; --blue-d:#1a3f9e; --blue-l:#eaf0fd;
+    --ink:#1b2333; --muted:#5b6475; --line:#dde3ee; --bg:#f6f8fc; --card:#fff;
+    --good:#1f8a4c; --good-l:#e6f5ec; --bad:#c0392b; --bad-l:#fbeaea; --warn:#b26b00; --warn-l:#fff4e0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:var(--blue)}
+  .wrap{max-width:960px;margin:0 auto;padding:16px 18px 60px}
+  .back{display:inline-block;font-size:14px;text-decoration:none;margin-bottom:10px}
+  .label{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:4px}
+  .crumb{color:var(--muted);font-size:14px;margin:6px 0 2px}
+  h1{font-size:30px;margin:4px 0 4px;line-height:1.2}
+  .sub{color:var(--muted);margin:0 0 18px}
+  /* tabs */
+  .tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:2px solid var(--line);flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-size:15px}
+  .tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .panel{display:none;padding-top:18px}
+  .panel.active{display:block}
+  /* cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+  .card h2{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h2 .ch{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-l);padding:2px 8px;border-radius:20px}
+  .card .link{font-size:13px;margin-left:auto;font-weight:500}
+  .card h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-d);margin:14px 0 6px}
+  .card ul{margin:0;padding-left:20px}
+  .card li{margin:4px 0}
+  .traps{background:var(--warn-l);border-left:4px solid var(--warn);border-radius:6px;padding:8px 12px;margin-top:10px}
+  .traps b{color:var(--warn)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  @media (max-width:700px){.grid2{grid-template-columns:1fr} h1{font-size:24px}}
+  .plan{background:var(--blue-l);border-color:#c9d7f7}
+  /* exam bar */
+  .exambar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:16px}
+  .exambar .info{flex:1;min-width:200px;font-size:14px;color:var(--muted)}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;color:var(--blue-d);min-width:72px;text-align:center}
+  .timer.low{color:var(--bad)}
+  .btn{border:1px solid var(--blue);background:#fff;color:var(--blue);padding:7px 13px;border-radius:7px;font-weight:600;cursor:pointer;font-size:14px}
+  .btn.solid{background:var(--blue);color:#fff}
+  .btn:disabled{opacity:.5;cursor:default}
+  /* MCQ */
+  .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--muted)}
+  .qnum{font-weight:700;color:var(--blue)}
+  .stem{margin-bottom:10px}
+  .opts{display:grid;gap:7px}
+  .opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 11px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+  .opt:hover{border-color:var(--blue)}
+  .opt .let{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue);font-size:13px}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.sel .let{background:var(--blue);color:#fff}
+  .opt.right{border-color:var(--good);background:var(--good-l)}
+  .opt.right .let{background:var(--good);border-color:var(--good);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-l)}
+  .opt.wrong .let{background:var(--bad);border-color:var(--bad);color:#fff}
+  .explain{display:none;margin-top:10px;font-size:14px;background:var(--bg);border-radius:8px;padding:9px 12px}
+  .done .explain{display:block}
+  .done .opt{cursor:default}
+  .score{display:none;background:var(--good-l);border:1px solid #bfe3cc;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-weight:600}
+  /* Paper 2 */
+  .p2q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+  .p2q > h2{font-size:19px;margin:0 0 2px}
+  .p2q .tag{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .part{display:grid;grid-template-columns:38px 1fr 64px;gap:4px 8px;padding:6px 0;border-top:1px dashed var(--line)}
+  .part:first-of-type{border-top:none}
+  .part .pl{font-weight:700;color:var(--blue-d)}
+  .part .mk{text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
+  .part .sub2{grid-column:2 / 4}
+  .total{text-align:right;font-weight:700;font-size:14px;margin-top:6px}
+  details{border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#fff}
+  details summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:14px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ ";color:var(--blue)}
+  details[open] summary::before{content:"▾ "}
+  details.hint summary{color:var(--warn)}
+  details.ms summary{color:var(--good)}
+  details .body{padding:4px 14px 12px;font-size:14.5px;border-top:1px solid var(--line)}
+  .ms table{border-collapse:collapse;width:100%;font-size:14px}
+  .ms td{border-bottom:1px solid var(--line);padding:6px 6px;vertical-align:top}
+  .ms td:last-child{white-space:nowrap;text-align:right;color:var(--good);font-weight:700;width:60px}
+  .ms .rp{font-weight:700;color:var(--blue-d);width:52px}
+  .note{font-size:13px;color:var(--muted)}
+  .katex{font-size:1.05em}
+  table.trap{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+  table.trap td,table.trap th{border:1px solid var(--line);padding:5px 8px;text-align:center}
+  table.trap th{background:var(--blue-l)}
+  @media print{
+    .tabs,.exambar,.back,.btn,details.hint{display:none!important}
+    .panel{display:block!important;page-break-before:always}
+    body{background:#fff}
+    .card,.q,.p2q{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="https://enoete.github.io/puremathu2_hub/">← Pure Math hub</a><br>
+  <span class="label">REVISION</span>
+  <div class="crumb">CAPE Pure Mathematics Unit 2 · Module 1 · End-of-module exam prep</div>
+  <h1>Module 1: The TL;DR</h1>
+  <p class="sub">Everything you need on one page, then two practice papers in CAPE style. Read the summary, sit Paper 1 (15 MCQs, 30 min), then Paper 2 (9 questions, 51 marks, 1 hr 20 min).</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="tldr">📌 TL;DR summary</button>
+    <button class="tab" data-tab="p1">📝 Paper 1 · MCQ</button>
+    <button class="tab" data-tab="p2">✍️ Paper 2 · Structured</button>
+  </div>
+
+  <!-- ===================== TL;DR ===================== -->
+  <section class="panel active" id="tldr">
+
+    <div class="card plan">
+      <h2>🎯 Exam game plan</h2>
+      <div class="grid2">
+        <ul>
+          <li><b>Paper 1:</b> about <b>2 minutes</b> per MCQ. If a question takes longer, skip it and come back.</li>
+          <li>Use the options: substitute, differentiate back, or test a value to eliminate wrong answers.</li>
+          <li>Calculator in <b>radians</b> for anything with trig or arguments.</li>
+        </ul>
+        <ul>
+          <li><b>Paper 2:</b> about <b>1½ minutes per mark</b>: roughly 5 minutes for a [3], 9 minutes for a [6] and 14 minutes for a [9].</li>
+          <li>"Show that" means every step must be written; the answer is already given.</li>
+          <li>"Hence" means use the previous part. Ignoring it can cost the marks.</li>
+          <li>Keep 5 decimal places in working and round only at the end.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Complex numbers -->
+    <div class="card">
+      <h2>ℂ Complex numbers <span class="ch">Ch 1</span><a class="link" href="https://enoete.github.io/puremathu2_11/">Full notes →</a></h2>
+      <div class="grid2">
+        <div>
+          <h3>Must know</h3>
+          <ul>
+            <li>$i^2=-1$. Powers of $i$ cycle every 4: divide the index by 4 and use the remainder.</li>
+            <li>Conjugate: $z=a+bi \Rightarrow \bar z=a-bi$, and $z\bar z=a^2+b^2$.</li>
+            <li>Divide by multiplying top and bottom by the conjugate of the bottom.</li>
+            <li>$|z|=\sqrt{a^2+b^2}$. $\arg z\in(-\pi,\pi]$: find $\tan^{-1}\left|\tfrac ba\right|$, then place it by quadrant.</li>
+            <li>$z=r(\cos\theta+i\sin\theta)=re^{i\theta}$</li>
+            <li>To multiply, multiply the moduli and add the arguments. To divide, divide the moduli and subtract the arguments.</li>
+            <li><b>de Moivre:</b> $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Methods</h3>
+          <ul>
+            <li><b>Square root:</b> set $\sqrt{a+bi}=x+iy$, square, then equate real and imaginary parts. Answer $\pm(x+iy)$.</li>
+            <li><b>Real polynomial with root $\alpha$:</b> $\bar\alpha$ is also a root, and the quadratic factor is $z^2-2\,\text{Re}(\alpha)z+|\alpha|^2$.</li>
+            <li><b>$\cos n\theta$ / $\sin n\theta$:</b> expand $(c+is)^n$ with Pascal's triangle and equate real and imaginary parts with $\cos n\theta+i\sin n\theta$.</li>
+            <li><b>Loci:</b> $|z-a|=k$ is a circle. $|z-a|=|z-b|$ is a perpendicular bisector. $\arg(z-a)=\theta$ is a half-line from $a$, not including $a$.</li>
+            <li>For a Cartesian equation, put $z=x+iy$, collect real and imaginary parts, then square the moduli.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="traps"><b>Traps:</b> $\text{Im}(3-4i)=-4$, not $-4i$. $|z-2+i|=3$ has centre $(2,-1)$ because the sign flips. Using $\tan^{-1}(b/a)$ blindly puts quadrant 2 and 3 arguments in the wrong place.</div>
+    </div>
+
+    <!-- Differentiation -->
+    <div class="card">
+      <h2>📏 Differentiation <span class="ch">Ch 2</span><a class="link" href="https://enoete.github.io/puremathu2_1/">Full notes →</a></h2>
+      <div class="grid2">
+        <div>
+          <h3>Must know</h3>
+          <ul>
+            <li>Product: $(uv)'=u'v+uv'$. Quotient: $\left(\tfrac uv\right)'=\tfrac{u'v-uv'}{v^2}$</li>
+            <li>Chain: $\tfrac{dy}{dx}=\tfrac{dy}{du}\cdot\tfrac{du}{dx}$</li>
+            <li>$\tfrac{d}{dx}a^x=a^x\ln a$ and $\tfrac{d}{dx}\ln f=\tfrac{f'}{f}$</li>
+            <li>$\tfrac{d}{dx}\sin^{-1}x=\tfrac{1}{\sqrt{1-x^2}}$, $\tfrac{d}{dx}\cos^{-1}x=\tfrac{-1}{\sqrt{1-x^2}}$, $\tfrac{d}{dx}\tan^{-1}x=\tfrac{1}{1+x^2}$. Multiply by the inside derivative.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Methods</h3>
+          <ul>
+            <li><b>Log laws first:</b> split $\ln(\text{product/quotient/power})$ before differentiating.</li>
+            <li><b>Logarithmic differentiation</b> (for $x^x$ types): take $\ln$ of both sides, differentiate implicitly, then multiply by $y$.</li>
+            <li><b>Implicit:</b> every $y$ term gets $\times\tfrac{dy}{dx}$, and $xy$ needs the product rule. Substitute the point <i>before</i> rearranging.</li>
+            <li><b>Parametric:</b> $\tfrac{dy}{dx}=\tfrac{dy/dt}{dx/dt}$ and $\tfrac{d^2y}{dx^2}=\dfrac{\tfrac{d}{dt}\left(\tfrac{dy}{dx}\right)}{dx/dt}$</li>
+            <li><b>Partial:</b> treat the other variable as a constant. $f_{xy}=f_{yx}$.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="traps"><b>Traps:</b> The second parametric derivative is <i>not</i> $\tfrac{d^2y/dt^2}{d^2x/dt^2}$. Reject any $t$ that makes $dx/dt=0$. When asked for a stationary point, give <b>coordinates</b>, not just $x$.</div>
+    </div>
+
+    <!-- Partial fractions -->
+    <div class="card">
+      <h2>🧩 Partial fractions <span class="ch">Ch 3</span><a class="link" href="https://enoete.github.io/puremathu2_3/">Full notes →</a></h2>
+      <div class="grid2">
+        <div>
+          <h3>Gate checks</h3>
+          <ul>
+            <li>If the degree of the top is greater than or equal to the degree of the bottom, the fraction is <b>improper</b>. <b>Divide first</b> and keep the polynomial part.</li>
+            <li>Factorise the bottom fully. A quadratic with $b^2-4ac<0$ is irreducible.</li>
+            <li>The number of constants equals the degree of the denominator.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>The four shapes</h3>
+          <ul>
+            <li>$(x-a)$ gives $\tfrac{A}{x-a}$</li>
+            <li>$(x-a)^2$ gives $\tfrac{A}{x-a}+\tfrac{B}{(x-a)^2}$</li>
+            <li>$(x^2+k)$ gives $\tfrac{Ax+B}{x^2+k}$</li>
+            <li>$(x^2+k)^2$ gives $\tfrac{Ax+B}{x^2+k}+\tfrac{Cx+D}{(x^2+k)^2}$</li>
+          </ul>
+        </div>
+      </div>
+      <div class="traps"><b>Fastest route:</b> use the cover-up rule or substitute zeros for the linear constants, then equate coefficients ($x^2$ terms, then constant terms) for whatever is left. Check by substituting one extra value of $x$.</div>
+    </div>
+
+    <!-- Integration -->
+    <div class="card">
+      <h2>∫ Integration <span class="ch">Ch 4</span><a class="link" href="https://enoete.github.io/puremathu2_5/">Full notes →</a></h2>
+      <div class="grid2">
+        <div>
+          <h3>Method order</h3>
+          <ol style="margin:0;padding-left:20px">
+            <li><b>Recognise:</b> $\int\tfrac{f'}{f}=\ln|f|$, $\int f'f^n=\tfrac{f^{n+1}}{n+1}$, $\int f'e^f=e^f$</li>
+            <li><b>Algebra:</b> split, divide, use partial fractions or complete the square</li>
+            <li><b>Substitute:</b> replace $dx$, every $x$, <i>and the limits</i></li>
+            <li><b>By parts:</b> $\int u\,dv=uv-\int v\,du$, choosing $u$ by <b>LIATE</b></li>
+          </ol>
+          <h3>Standard results</h3>
+          <ul>
+            <li>$\int\tfrac{1}{a^2+x^2}dx=\tfrac1a\tan^{-1}\tfrac xa$, $\int\tfrac{1}{\sqrt{a^2-x^2}}dx=\sin^{-1}\tfrac xa$</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Trig card</h3>
+          <ul>
+            <li><b>Even powers:</b> $\sin^2x=\tfrac12(1-\cos2x)$ and $\cos^2x=\tfrac12(1+\cos2x)$</li>
+            <li><b>Odd powers:</b> split off one factor and convert the rest with $s^2+c^2=1$</li>
+            <li><b>tan powers:</b> $\tan^2x=\sec^2x-1$</li>
+            <li><b>Different angles:</b> use the product-to-sum formulas</li>
+          </ul>
+          <h3>Special cases</h3>
+          <ul>
+            <li>$\int\ln x\,dx$: take $u=\ln x$ and $dv=1\,dx$</li>
+            <li>For $e^{ax}\cos bx$, use parts twice, then solve for the original integral (the loop)</li>
+            <li>For $\sqrt{a^2-x^2}$, substitute $x=a\sin\theta$</li>
+          </ul>
+        </div>
+      </div>
+      <div class="traps"><b>Traps:</b> Forgetting $+C$, or changing the variable but not the limits. Check any indefinite integral by differentiating your answer.</div>
+    </div>
+
+    <!-- Trapezium -->
+    <div class="card">
+      <h2>📐 Trapezium rule <span class="ch">Ch 6</span><a class="link" href="https://enoete.github.io/puremathu2_9/">Full notes →</a></h2>
+      <div class="grid2">
+        <div>
+          <h3>Must know</h3>
+          <ul>
+            <li>$h=\dfrac{b-a}{n}$. $n$ strips need $n+1$ ordinates.</li>
+            <li>$\displaystyle\int_a^b y\,dx\approx\frac h2\Big[y_0+y_n+2(y_1+\dots+y_{n-1})\Big]$</li>
+            <li>The ends count once and the middles count twice.</li>
+            <li>% error $=\dfrac{|\text{estimate}-\text{exact}|}{\text{exact}}\times100\%$</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Over or under?</h3>
+          <table class="trap">
+            <tr><th>Curve</th><th>$f''$</th><th>Estimate</th></tr>
+            <tr><td>Bends up (convex)</td><td>$&gt;0$</td><td>Over</td></tr>
+            <tr><td>Bends down (concave)</td><td>$&lt;0$</td><td>Under</td></tr>
+            <tr><td>Changes bend</td><td>changes sign</td><td>Can't tell</td></tr>
+          </table>
+          <p class="note" style="margin:6px 0 0">To improve the estimate, use more strips. Doubling $n$ cuts the error to about a quarter.</p>
+        </div>
+      </div>
+      <div class="traps"><b>Traps:</b> Using $n$ ordinates instead of $n$ strips, or leaving the calculator in degrees.</div>
+    </div>
+  </section>
+
+  <!-- ===================== PAPER 1 ===================== -->
+  <section class="panel" id="p1">
+    <div class="exambar">
+      <div class="info"><b>Paper 01 (Module 1 section)</b> · 15 multiple-choice items · 30 minutes · Select one answer for each item, then submit.</div>
+      <span class="timer" id="t1">30:00</span>
+      <button class="btn" data-timer="t1" data-mins="30">Start timer</button>
+    </div>
+    <div class="score" id="score1"></div>
+    <div id="mcq"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn solid" id="submit1">Submit Paper 1</button>
+      <button class="btn" id="reset1">Reset</button>
+    </div>
+  </section>
+
+  <!-- ===================== PAPER 2 ===================== -->
+  <section class="panel" id="p2">
+    <div class="exambar">
+      <div class="info"><b>Paper 02 (Module 1)</b> · Answer <b>all 9</b> questions · 51 marks · 1 hour 20 minutes · Show all working. Open the hints and mark schemes only <i>after</i> attempting each question.</div>
+      <span class="timer" id="t2">80:00</span>
+      <button class="btn" data-timer="t2" data-mins="80">Start timer</button>
+    </div>
+    <p class="note" style="margin:-6px 0 14px">Marks: <b>[3]</b> short question · <b>[6]</b> multi-step question · <b>[9]</b> long, computation-heavy question.</p>
+
+    <h3 style="color:var(--blue-d);margin:6px 0 10px">Section A · Complex numbers (18 marks)</h3>
+
+    <div class="p2q">
+      <div class="part"><span class="pl">1.</span><span>Given $z=1+i\sqrt3$, express $z$ in the form $r(\cos\theta+i\sin\theta)$, where $-\pi&lt;\theta\le\pi$. Hence use de Moivre's theorem to show that $z^6=64$.</span><span class="mk">[3 marks]</span></div>
+      <details class="hint"><summary>Hint</summary><div class="body">$z$ is in the first quadrant: $r=\sqrt{1+3}$ and $\theta=\tan^{-1}\sqrt3$. Raise $r$ to the power 6 and multiply $\theta$ by 6.</div></details>
+      <details class="ms"><summary>Mark scheme</summary><div class="body"><table>
+        <tr><td>$r=\sqrt{1+3}=2$</td><td>1</td></tr>
+        <tr><td>$\theta=\tfrac\pi3$, so $z=2\left(\cos\tfrac\pi3+i\sin\tfrac\pi3\right)$</td><td>1</td></tr>
+        <tr><td>$z^6=2^6(\cos2\pi+i\sin2\pi)=64(1+0i)=64$ ✓</td><td>1</td></tr>
+      </table></div></details>
+    </div>
+
+    <div class="p2q">
+      <div class="part"><span class="pl">2.</span><span>Find the square roots of $5-12i$, giving your answers in the form $a+bi$, where $a,b\in\mathbb R$.</span><span class="mk">[6 marks]</span></div>
+      <details class="hint"><summary>Hint</summary><div class="body">Let $(x+iy)^2=5-12i$. Equating real and imaginary parts gives $x^2-y^2=5$ and $2xy=-12$. Reject any negative value of $x^2$.</div></details>
+      <details class="ms"><summary>Mark scheme</summary><div class="body"><table>
+        <tr><td>$(x+iy)^2=x^2-y^2+2xyi=5-12i$</td><td>1</td></tr>
+        <tr><td>$x^2-y^2=5$ and $xy=-6$</td><td>1</td></tr>
+        <tr><td>$y=-\tfrac6x \Rightarrow x^4-5x^2-36=0$</td><td>1</td></tr>
+        <tr><td>$(x^2-9)(x^2+4)=0 \Rightarrow x^2=9$ (reject $x^2=-4$)</td><td>1</td></tr>
+        <tr><td>$x=3,\ y=-2$ or $x=-3,\ y=2$</td><td>1</td></tr>
+        <tr><td>Square roots: $\pm(3-2i)$</td><td>1</td></tr>
+      </table></div></details>
+    </div>
+
+    <div class="p2q">
+      <div class="part"><span class="pl">3.</span><span>Given that $1-2i$ is a root of $z^3-3z^2+7z-5=0$, find the other two roots.</span><span class="mk">[6 marks]</span></div>
+      <details class="hint"><summary>Hint</summary><div class="body">The coefficients are real, so the conjugate is also a root. Build the quadratic factor $z^2-2\,\text{Re}(\alpha)z+|\alpha|^2$, then divide.</div></details>
+      <details class="ms"><summary>Mark scheme</summary><div class="body"><table>
+        <tr><td>Real coefficients, so $1+2i$ is also a root</td><td>1</td></tr>
+        <tr><td>Sum of the pair $=2$ and product $=5$</td><td>1</td></tr>
+        <tr><td>Quadratic factor: $z^2-2z+5$</td><td>1</td></tr>
+        <tr><td>Division or comparing coefficients: $(z^2-2z+5)(z-1)$</td><td>2</td></tr>
+        <tr><td>The other roots are $1+2i$ and $1$</td><td>1</td></tr>
+      </table></div></details>
+    </div>
+
+    <div class="p2q">
+      <div class="part"><span class="pl">4.</span><span>The complex number $z=x+iy$ satisfies $|z-3|=|z+i|$. Show that the Cartesian equation of the locus of $z$ is $3x+y=4$.</span><span class="mk">[3 marks]</span></div>
+      <details class="hint"><summary>Hint</summary><div class="body">Put $z=x+iy$, collect the real and imaginary parts inside each modulus, then square both sides.</div></details>
+      <details class="ms"><summary>Mark scheme</summary><div class="body"><table>
+        <tr><td>$(x-3)^2+y^2=x^2+(y+1)^2$</td><td>1</td></tr>
+        <tr><td>$x^2-6x+9+y^2=x^2+y^2+2y+1$</td><td>1</td></tr>
+        <tr><td>$-6x+8=2y \Rightarrow 3x+y=4$ ✓</td><td>1</td></tr>
+      </table></div></details>
+    </div>
+
+    <h3 style="color:var(--blue-d);margin:22px 0 10px">Section B · Differentiation (12 marks)</h3>
+
+    <div class="p2q">
+      <div class="part"><span class="pl">5.</span><span>A curve has equation $x^2+3xy-y^2=3$. Show that the point $(1,2)$ lies on the curve, and find the equation of the tangent at $(1,2)$.</span><span class="mk">[6 marks]</span></div>
+      <details class="hint"><summary>Hint</summary><div class="body">$3xy$ needs the product rule, and $y^2$ differentiates to $2y\tfrac{dy}{dx}$. Substitute $(1,2)$ before rearranging.</div></details>
+      <details class="ms"><summary>Mark scheme</summary><div class="body"><table>
+        <tr><td>$1+6-4=3$ ✓, so the point lies on the curve</td><td>1</td></tr>
+        <tr><td>$2x+3y+3x\dfrac{dy}{dx}$ (product rule on $3xy$)</td><td>1</td></tr>
+        <tr><td>$-\,2y\dfrac{dy}{dx}=0$ (chain rule on $y^2$)</td><td>1</td></tr>
+        <tr><td>At $(1,2)$: $2+6+(3-4)\dfrac{dy}{dx}=0$</td><td>1</td></tr>
+        <tr><td>$\dfrac{dy}{dx}=8$</td><td>1</td></tr>
+        <tr><td>$y-2=8(x-1) \Rightarrow y=8x-6$</td><td>1</td></tr>
+      </table></div></details>
+    </div>
+
+    <div class="p2q">
+      <div class="part"><span class="pl">6.</span><span>A curve is defined by $x=t^2+1,\ y=t^3-3t$, where $t\ne0$. Find $\dfrac{dy}{dx}$ in terms of $t$, and hence find the coordinates of the stationary points of the curve.</span><span class="mk">[6 marks]</span></div>
+      <details class="hint"><summary>Hint</summary><div class="body">$\tfrac{dy}{dx}=\tfrac{dy/dt}{dx/dt}$. Set it equal to 0, solve for $t$, then substitute back to get <b>both</b> coordinates.</div></details>
+      <details class="ms"><summary>Mark scheme</summary><div class="body"><table>
+        <tr><td>$\dfrac{dx}{dt}=2t$ and $\dfrac{dy}{dt}=3t^2-3$</td><td>1</td></tr>
+        <tr><td>$\dfrac{dy}{dx}=\dfrac{3(t^2-1)}{2t}$</td><td>1</td></tr>
+        <tr><td>$\dfrac{dy}{dx}=0 \Rightarrow t^2-1=0$</td><td>1</td></tr>
+        <tr><td>$t=\pm1$</td><td>1</td></tr>
+        <tr><td>$t=1$ gives $(2,-2)$</td><td>1</td></tr>
+        <tr><td>$t=-1$ gives $(2,2)$</td><td>1</td></tr>
+      </table></div></details>
+    </div>
+
+    <h3 style="color:var(--blue-d);margin:22px 0 10px">Section C · Partial fractions, integration and the trapezium rule (21 marks)</h3>
+
+    <div class="p2q">
+      <div class="part"><span class="pl">7.</span><span>(a) Express $\dfrac{5x^2+3x+4}{(x+1)(x^2+1)}$ in partial fractions.<br>(b) Hence show that $\displaystyle\int_0^1\frac{5x^2+3x+4}{(x+1)(x^2+1)}\,dx=4\ln2+\frac\pi4$.</span><span class="mk">[9 marks]</span></div>
+      <details class="hint"><summary>Hint</summary><div class="body">(a) Use the form $\tfrac{A}{x+1}+\tfrac{Bx+C}{x^2+1}$, put $x=-1$ to find $A$, then equate coefficients.<br>(b) Split $\tfrac{2x+1}{x^2+1}$: $\tfrac{2x}{x^2+1}$ integrates to a log and $\tfrac{1}{x^2+1}$ integrates to $\tan^{-1}x$.</div></details>
+      <details class="ms"><summary>Mark scheme</summary><div class="body"><table>
+        <tr><td class="rp">(a)</td><td>Correct form $\dfrac{A}{x+1}+\dfrac{Bx+C}{x^2+1}$</td><td>1</td></tr>
+        <tr><td></td><td>$x=-1$: $6=2A \Rightarrow A=3$</td><td>1</td></tr>
+        <tr><td></td><td>$x^2$ coefficients: $5=A+B \Rightarrow B=2$</td><td>1</td></tr>
+        <tr><td></td><td>Constants: $4=A+C \Rightarrow C=1$</td><td>1</td></tr>
+        <tr><td></td><td>$=\dfrac{3}{x+1}+\dfrac{2x+1}{x^2+1}$</td><td>1</td></tr>
+        <tr><td class="rp">(b)</td><td>Split into $\dfrac{3}{x+1}+\dfrac{2x}{x^2+1}+\dfrac{1}{x^2+1}$</td><td>1</td></tr>
+        <tr><td></td><td>$3\ln(x+1)+\ln(x^2+1)$</td><td>1</td></tr>
+        <tr><td></td><td>$+\tan^{-1}x$</td><td>1</td></tr>
+        <tr><td></td><td>$(3\ln2+\ln2+\tfrac\pi4)-0=4\ln2+\tfrac\pi4$ ✓</td><td>1</td></tr>
+      </table></div></details>
+    </div>
+
+    <div class="p2q">
+      <div class="part"><span class="pl">8.</span><span>Use integration by parts to find the exact value of $\displaystyle\int_1^e x\ln x\,dx$.</span><span class="mk">[6 marks]</span></div>
+      <details class="hint"><summary>Hint</summary><div class="body">LIATE gives $u=\ln x$ and $dv=x\,dx$. Remember that $\ln e=1$ and $\ln1=0$.</div></details>
+      <details class="ms"><summary>Mark scheme</summary><div class="body"><table>
+        <tr><td>$u=\ln x$ and $dv=x\,dx$</td><td>1</td></tr>
+        <tr><td>$du=\tfrac1x\,dx$ and $v=\tfrac{x^2}{2}$</td><td>1</td></tr>
+        <tr><td>$\Big[\tfrac{x^2}{2}\ln x\Big]_1^e-\displaystyle\int_1^e\tfrac x2\,dx$</td><td>1</td></tr>
+        <tr><td>$\displaystyle\int\tfrac x2\,dx=\tfrac{x^2}{4}$</td><td>1</td></tr>
+        <tr><td>$=\tfrac{e^2}{2}-\left(\tfrac{e^2}{4}-\tfrac14\right)$</td><td>1</td></tr>
+        <tr><td>$=\dfrac{e^2+1}{4}$</td><td>1</td></tr>
+      </table></div></details>
+    </div>
+
+    <div class="p2q">
+      <div class="part"><span class="pl">9.</span><span>Use the trapezium rule with 4 strips to estimate $\displaystyle\int_0^1\frac{1}{1+x^2}\,dx$, giving your answer to 4 decimal places. Given that the exact value is $\tfrac\pi4$, find the percentage error in your estimate.</span><span class="mk">[6 marks]</span></div>
+      <details class="hint"><summary>Hint</summary><div class="body">$h=0.25$, so you need 5 ordinates. The ends count once and the middles count twice. Use the full values in the error calculation.</div></details>
+      <details class="ms"><summary>Mark scheme</summary><div class="body"><table>
+        <tr><td>$h=0.25$; $x=0,\ 0.25,\ 0.5,\ 0.75,\ 1$</td><td>1</td></tr>
+        <tr><td>$y=1,\ 0.94118,\ 0.8,\ 0.64,\ 0.5$</td><td>1</td></tr>
+        <tr><td>$\tfrac{0.25}{2}\big[1+0.5+2(0.94118+0.8+0.64)\big]$</td><td>1</td></tr>
+        <tr><td>$\approx0.7828$</td><td>1</td></tr>
+        <tr><td>$\tfrac\pi4\approx0.78540$</td><td>1</td></tr>
+        <tr><td>% error $=\dfrac{|0.78279-0.78540|}{0.78540}\times100\approx0.33\%$</td><td>1</td></tr>
+      </table></div></details>
+    </div>
+    <div class="total" style="font-size:15px">Paper total: 51 marks</div>
+  </section>
+</div>
+
+<script>
+/* ---------- Paper 1 data ---------- */
+const MCQ = [
+  {topic:"Complex numbers", s:"$i^{2026}$ is equal to", o:["$1$","$-1$","$i$","$-i$"], a:1,
+   e:"$2026 = 4(506)+2$, so $i^{2026}=i^2=-1$."},
+  {topic:"Complex numbers", s:"Expressed in the form $a+bi$, $\\dfrac{3+2i}{1-i}$ is", o:["$\\tfrac52+\\tfrac12i$","$1+5i$","$\\tfrac12+\\tfrac52i$","$\\tfrac12-\\tfrac52i$"], a:2,
+   e:"Multiply by $\\tfrac{1+i}{1+i}$: $\\tfrac{(3+2i)(1+i)}{2}=\\tfrac{3+5i-2}{2}=\\tfrac12+\\tfrac52i$."},
+  {topic:"Complex numbers", s:"The principal argument of $-1-\\sqrt3\\,i$ is", o:["$\\tfrac\\pi3$","$-\\tfrac\\pi3$","$\\tfrac{2\\pi}3$","$-\\tfrac{2\\pi}3$"], a:3,
+   e:"The basic angle is $\\tan^{-1}\\sqrt3=\\tfrac\\pi3$. The point is in the 3rd quadrant, so $\\arg z=-\\pi+\\tfrac\\pi3=-\\tfrac{2\\pi}3$."},
+  {topic:"Complex numbers", s:"The locus $|z-2+i|=3$ is a circle with", o:["centre $(2,-1)$, radius $3$","centre $(-2,1)$, radius $3$","centre $(2,1)$, radius $9$","centre $(2,-1)$, radius $9$"], a:0,
+   e:"$|z-(2-i)|=3$, so the centre is $2-i\\to(2,-1)$ and the radius is $3$ (not $3^2$)."},
+  {topic:"Complex numbers", s:"Given that $2+3i$ is a root of $z^2+pz+q=0$, where $p,q\\in\\mathbb R$, the values of $p$ and $q$ are", o:["$p=4,\\ q=13$","$p=-4,\\ q=13$","$p=-4,\\ q=5$","$p=4,\\ q=-13$"], a:1,
+   e:"The roots are $2\\pm3i$, with sum $4$ and product $4+9=13$. So $z^2-4z+13=0$, giving $p=-4$ and $q=13$."},
+  {topic:"Differentiation", s:"If $y=\\sin^{-1}(2x)$, then $\\dfrac{dy}{dx}=$", o:["$\\dfrac{1}{\\sqrt{1-4x^2}}$","$\\dfrac{2}{\\sqrt{1-2x^2}}$","$\\dfrac{2}{\\sqrt{1-4x^2}}$","$\\dfrac{-2}{\\sqrt{1-4x^2}}$"], a:2,
+   e:"$\\tfrac{1}{\\sqrt{1-(2x)^2}}\\times2$. The chain rule supplies the factor of 2."},
+  {topic:"Differentiation", s:"A curve is given by $x=t^2,\\ y=2t$. Then $\\dfrac{dy}{dx}=$", o:["$\\dfrac1t$","$t$","$2t$","$\\dfrac{1}{2t}$"], a:0,
+   e:"$\\tfrac{dy/dt}{dx/dt}=\\tfrac{2}{2t}=\\tfrac1t$."},
+  {topic:"Differentiation", s:"The gradient of the curve $x^2+y^2=25$ at the point $(3,4)$ is", o:["$\\tfrac34$","$-\\tfrac43$","$\\tfrac43$","$-\\tfrac34$"], a:3,
+   e:"$2x+2y\\,y'=0 \\Rightarrow y'=-\\tfrac xy=-\\tfrac34$."},
+  {topic:"Differentiation", s:"If $f(x,y)=x^2y^3$, then $\\dfrac{\\partial^2f}{\\partial x\\,\\partial y}=$", o:["$2xy^3$","$6xy^2$","$3x^2y^2$","$6x^2y$"], a:1,
+   e:"$f_x=2xy^3$, then differentiating with respect to $y$ gives $6xy^2$."},
+  {topic:"Differentiation", s:"If $y=x^x$ for $x&gt;0$, then $\\dfrac{dy}{dx}=$", o:["$x\\cdot x^{x-1}$","$x^x\\ln x$","$x^x(1+\\ln x)$","$x^x(1-\\ln x)$"], a:2,
+   e:"$\\ln y=x\\ln x \\Rightarrow \\tfrac1y y'=\\ln x+1$, so $y'=x^x(1+\\ln x)$."},
+  {topic:"Partial fractions", s:"The correct form of the partial fractions for $\\dfrac{x+1}{(x-1)^2(x^2+4)}$ is", o:["$\\dfrac{A}{x-1}+\\dfrac{B}{x^2+4}$","$\\dfrac{A}{(x-1)^2}+\\dfrac{Bx+C}{x^2+4}$","$\\dfrac{A}{x-1}+\\dfrac{B}{(x-1)^2}+\\dfrac{C}{x^2+4}$","$\\dfrac{A}{x-1}+\\dfrac{B}{(x-1)^2}+\\dfrac{Cx+D}{x^2+4}$"], a:3,
+   e:"The repeated linear factor needs both powers, and the quadratic needs a linear numerator. That gives 4 constants for a degree-4 denominator."},
+  {topic:"Partial fractions", s:"$\\dfrac{5}{(x-2)(x+3)}$ in partial fractions is", o:["$\\dfrac{1}{x-2}-\\dfrac{1}{x+3}$","$\\dfrac{1}{x-2}+\\dfrac{1}{x+3}$","$\\dfrac{5}{x-2}-\\dfrac{5}{x+3}$","$\\dfrac{-1}{x-2}+\\dfrac{1}{x+3}$"], a:0,
+   e:"Cover-up: $x=2$ gives $\\tfrac55=1$, and $x=-3$ gives $\\tfrac{5}{-5}=-1$."},
+  {topic:"Integration", s:"$\\displaystyle\\int\\sin^2x\\,dx=$", o:["$\\tfrac13\\sin^3x+C$","$\\tfrac x2-\\tfrac14\\sin2x+C$","$\\tfrac x2+\\tfrac14\\sin2x+C$","$-\\tfrac13\\cos^3x+C$"], a:1,
+   e:"Even power, so use $\\sin^2x=\\tfrac12(1-\\cos2x)$ and integrate to $\\tfrac x2-\\tfrac{\\sin2x}{4}+C$."},
+  {topic:"Integration", s:"$\\displaystyle\\int xe^x\\,dx=$", o:["$\\tfrac12x^2e^x+C$","$xe^x+C$","$(x+1)e^x+C$","$(x-1)e^x+C$"], a:3,
+   e:"By parts with $u=x$ and $dv=e^xdx$: $xe^x-\\int e^xdx=(x-1)e^x+C$. Differentiate to check."},
+  {topic:"Trapezium rule", s:"The trapezium rule with 2 strips is used to estimate $\\displaystyle\\int_0^2x^2\\,dx$. The estimate is", o:["$3$, an overestimate","$3$, an underestimate","$\\tfrac83$, exact","$4$, an overestimate"], a:0,
+   e:"$h=1$, $y=0,1,4$: $\\tfrac12[0+4+2(1)]=3$. The exact value is $\\tfrac83$, so this is an overestimate ($y=x^2$ is convex)."}
+];
+
+const L = ["A","B","C","D"];
+const answers = new Array(MCQ.length).fill(null);
+let submitted = false;
+
+function renderMCQ(){
+  const box = document.getElementById("mcq");
+  box.innerHTML = MCQ.map((q,i)=>`
+    <div class="q" id="q${i}">
+      <div class="qhead"><span class="qnum">${i+1}.</span><span>${q.topic}</span></div>
+      <div class="stem">${q.s}</div>
+      <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="let">${L[j]}</span><span>${o}</span></button>`).join("")}</div>
+      <div class="explain"><b>Answer ${L[q.a]}.</b> ${q.e}</div>
+    </div>`).join("");
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    if(submitted) return;
+    const qi=+b.dataset.q, oi=+b.dataset.o;
+    answers[qi]=oi;
+    document.querySelectorAll(`#q${qi} .opt`).forEach(x=>x.classList.toggle("sel",+x.dataset.o===oi));
+  }));
+  typeset(box);
+}
+
+function submitMCQ(){
+  const blank = answers.filter(a=>a===null).length;
+  if(blank && !submitted && !confirmInline(blank)) return;
+  submitted = true;
+  let score=0;
+  MCQ.forEach((q,i)=>{
+    const el=document.getElementById("q"+i); el.classList.add("done");
+    el.querySelectorAll(".opt").forEach(b=>{
+      const j=+b.dataset.o; b.classList.remove("sel");
+      if(j===q.a) b.classList.add("right");
+      else if(j===answers[i]) b.classList.add("wrong");
+    });
+    if(answers[i]===q.a) score++;
+  });
+  const s=document.getElementById("score1");
+  const pct=Math.round(score/MCQ.length*100);
+  s.style.display="block";
+  s.innerHTML=`Score: ${score} / ${MCQ.length} (${pct}%). ${pct>=80?"Excellent, you're exam-ready on Paper 1.":pct>=60?"Good. Re-read the TL;DR card for the topics you missed.":"Go back over the TL;DR cards and the full notes for the topics you missed, then try again."}`;
+  s.scrollIntoView({behavior:"smooth",block:"center"});
+  stopTimer("t1");
+}
+let warned=false;
+function confirmInline(n){
+  // no browser dialogs: first click warns, second click submits
+  if(warned) return true;
+  warned=true;
+  const b=document.getElementById("submit1");
+  b.textContent=`${n} unanswered. Click again to submit anyway`;
+  return false;
+}
+function resetMCQ(){
+  submitted=false; warned=false; answers.fill(null);
+  document.getElementById("submit1").textContent="Submit Paper 1";
+  document.getElementById("score1").style.display="none";
+  renderMCQ();
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===t.dataset.tab));
+  window.scrollTo({top:0,behavior:"smooth"});
+}));
+
+/* ---------- timers ---------- */
+const timers={};
+function fmt(s){const m=Math.floor(s/60),r=s%60;return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;}
+function stopTimer(id){ if(timers[id]){clearInterval(timers[id].iv);timers[id]=null;} const b=document.querySelector(`[data-timer="${id}"]`); if(b) b.textContent="Start timer"; }
+document.querySelectorAll("[data-timer]").forEach(b=>b.addEventListener("click",()=>{
+  const id=b.dataset.timer, el=document.getElementById(id);
+  if(timers[id]){ stopTimer(id); el.textContent=fmt(b.dataset.mins*60); el.classList.remove("low"); return; }
+  let left=b.dataset.mins*60; b.textContent="Stop / reset";
+  timers[id]={iv:setInterval(()=>{
+    left--; el.textContent=fmt(Math.max(left,0));
+    el.classList.toggle("low",left<=300);
+    if(left<=0){ clearInterval(timers[id].iv); timers[id]=null; el.textContent="TIME"; b.textContent="Start timer"; }
+  },1000)};
+}));
+
+/* ---------- KaTeX ---------- */
+function typeset(el){
+  if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+}
+document.getElementById("submit1").addEventListener("click",submitMCQ);
+document.getElementById("reset1").addEventListener("click",resetMCQ);
+window.addEventListener("load",()=>{ renderMCQ(); typeset(document.getElementById("tldr")); typeset(document.getElementById("p2")); });
+</script>
+</body>
+</html>
